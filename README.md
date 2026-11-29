@@ -1,6 +1,6 @@
-# Niña & Tylor’s wedding RSVP
+# Tylor & Niña’s wedding RSVP
 
-The invitation uses January 27, 2027 as the wedding date. The RSVP deadline is January 7, 2027, inclusive in Asia/Manila. Set the wedding date in `app/wedding.ts` once the couple confirms it. The deadline is calculated 20 days earlier. Change the motif under `:root` in `app/globals.css`.
+The wedding is Friday, January 29, 2027 at Ultra Winds Mountain Resort in Baungon, Bukidnon. The RSVP deadline is December 20, 2026, inclusive in Asia/Manila, as listed in the [original RSVP form](https://docs.google.com/forms/d/e/1FAIpQLSdTSUb5IC1a4046ZuqYndJnJz7vBTaXt56BDaorAvPaAk3juw/viewform). Update the date or deadline in `app/wedding.ts`. Change the motif under `:root` in `app/globals.css`.
 
 ## Run locally
 

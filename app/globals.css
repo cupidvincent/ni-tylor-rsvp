@@ -160,6 +160,44 @@ h1 em, h2 em { color: var(--sage); font-weight: 400; }
   animation: sway 5s ease-in-out infinite;
 }
 
+.event-info {
+  width: min(960px, 87%);
+  margin-inline: auto;
+  padding: 44px 0 58px;
+  border-top: 1px solid var(--line);
+}
+.event-info h2 { text-align: center; }
+.event-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 24px;
+}
+.event-info-grid > div {
+  padding: 21px 24px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+.event-info-grid h3 { margin-bottom: 10px; font-size: 1.75rem; }
+.event-info-grid p { color: var(--muted); }
+.event-info-grid strong { color: var(--ink); }
+.detail-link {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--sage);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.event-schedule {
+  display: grid;
+  grid-template-columns: 1fr max-content;
+  gap: 3px 12px;
+  margin: 0 0 8px;
+}
+.event-schedule dd { margin: 0; font-weight: 700; }
+
 .rsvp {
   padding: 51px 20px 66px;
   background: radial-gradient(ellipse at 50% 10%, var(--paper), var(--sage-wash) 85%);
@@ -177,7 +215,8 @@ h1 em, h2 em { color: var(--sage); font-weight: 400; }
 }
 .section-ornament span { width: 38px; height: 1px; background: var(--line); }
 h2 { font-size: clamp(3.3rem, 6vw, 4.65rem); letter-spacing: -.06em; }
-.rsvp-intro { margin: 11px 0 25px; color: var(--muted); }
+.rsvp-intro { max-width: 560px; margin: 11px auto 25px; color: var(--muted); }
+.rsvp-intro p + p { margin-top: 10px; }
 .rsvp-intro strong { color: var(--sage); }
 .rsvp-card {
   max-width: 560px;
@@ -250,6 +289,10 @@ footer span { font-weight: 700; }
   .eyebrow span { display: none; }
   .rsvp-card { padding: 20px; }
   .search-row { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .event-info { padding-block: 36px 43px; }
+  .event-info-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

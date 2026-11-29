@@ -69,6 +69,7 @@ export function RsvpForm({ initiallyClosed }: { initiallyClosed: boolean }) {
           <span className="confirm-icon"><Icon name="check" size={24} /></span>
           <h3>Thank you, {guest?.name}!</h3>
           <p role="status">{saved === "yes" ? "You’re on the list. We can’t wait to celebrate with you!" : "Your RSVP has been saved. We’ll miss you!"}</p>
+          <p>If your plans change before the wedding, please reach out to the couple.</p>
           <button type="button" className="text-button" onClick={reset}>Search for a guest</button>
         </div>
       ) : (
@@ -77,10 +78,10 @@ export function RsvpForm({ initiallyClosed }: { initiallyClosed: boolean }) {
             <div className="guest-result">
               <h3 tabIndex={-1} ref={focusGuest}>Hello, {guest.name}!</h3>
               <fieldset disabled={busy}>
-                <legend>Will you be joining us?</legend>
+                <legend>Will you be attending our celebration?</legend>
                 <div className="reply-options">
-                  <label><input type="radio" name="reply" value="yes" checked={reply === "yes"} onChange={() => setReply("yes")} required /> Joyfully accepts</label>
-                  <label><input type="radio" name="reply" value="no" checked={reply === "no"} onChange={() => setReply("no")} required /> Regretfully declines</label>
+                  <label><input type="radio" name="reply" value="yes" checked={reply === "yes"} onChange={() => setReply("yes")} required /> Yes, wouldn’t miss it!</label>
+                  <label><input type="radio" name="reply" value="no" checked={reply === "no"} onChange={() => setReply("no")} required /> No, sending love from afar.</label>
                 </div>
               </fieldset>
               {guest.preview && <p className="field-hint">Local preview only. Connect Google Sheets to save responses.</p>}
