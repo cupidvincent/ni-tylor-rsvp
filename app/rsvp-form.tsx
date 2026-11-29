@@ -68,7 +68,10 @@ export function RsvpForm({ initiallyClosed }: { initiallyClosed: boolean }) {
         <div className="confirmation">
           <span className="confirm-icon"><Icon name="check" size={24} /></span>
           <h3>Thank you, {guest?.name}!</h3>
-          <p role="status">{saved === "yes" ? "You’re on the list. We can’t wait to celebrate with you!" : "Your RSVP has been saved. We’ll miss you!"}</p>
+          <div role="status">
+            <p>{saved === "yes" ? "You’re on the list. We can’t wait to celebrate with you!" : "Your RSVP has been saved. We’ll miss you!"}</p>
+            {saved === "yes" && <p>We’ll send you the final wedding invitation soon.</p>}
+          </div>
           <p>If your plans change before the wedding, please reach out to the couple.</p>
           <button type="button" className="text-button" onClick={reset}>Search for a guest</button>
         </div>

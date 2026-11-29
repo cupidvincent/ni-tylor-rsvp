@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { connection } from "next/server";
-import { Suspense } from "react";
+import { Suspense, type CSSProperties } from "react";
 import { Icon } from "./icons";
 import { RsvpForm } from "./rsvp-form";
 import { rsvpIsClosed, wedding } from "./wedding";
@@ -25,65 +25,36 @@ export default function Home() {
             <p className="eyebrow"><span /> Together with their families</p>
             <h1 id="couple">{wedding.groom} <em>&amp;</em> {wedding.bride}</h1>
             <p className="invitation">Please join us as we say “I do.”</p>
-            <div className="wedding-details">
-              <p className="wedding-detail">
-                <span className="detail-icon"><Icon name="calendar" size={19} /></span>
-                <time className="detail-copy" dateTime={wedding.ceremony.dateTime}>
-                  <span>{wedding.weekday} · {wedding.ceremony.label}</span>
-                  <strong>{wedding.date}</strong>
-                </time>
-              </p>
-              <p className="wedding-detail">
-                <span className="detail-icon"><Icon name="pin" size={19} /></span>
-                <span className="detail-copy">
-                  <span>{wedding.venue.locality}</span>
-                  <strong>{wedding.venue.name}</strong>
-                </span>
-              </p>
-            </div>
+            <p className="wedding-date">
+              <span className="detail-icon"><Icon name="calendar" size={19} /></span>
+              <time className="detail-copy" dateTime={wedding.ceremony.dateTime}>
+                <span>{wedding.weekday} · {wedding.ceremony.label}</span>
+                <strong>{wedding.date}</strong>
+              </time>
+            </p>
             <a className="button primary hero-button" href="#rsvp">
               <Icon name="mail" size={18} /> RSVP for the wedding
             </a>
           </div>
-          <figure className="hero-visual">
-            <div className="photo">
-              <Image src="/wedding-flowers-sage.webp" alt="Ivory wedding flowers tied with a sage green ribbon beside gold rings" fill sizes="(max-width: 760px) 92vw, 470px" preload />
+          <figure className="hero-visual" aria-hidden="true">
+            <div className="invitation-card" />
+            <div className="invitation-curve">
+              {Array.from("TOGETHER WITH OUR FAMILIES", (letter, index) => (
+                <span key={index} style={{ "--letter-angle": `${-89 + index * 3.35}deg` } as CSSProperties}>{letter}</span>
+              ))}
             </div>
-            <span className="photo-seal" aria-hidden="true"><Icon name="heart" size={25} /></span>
+            <Image className="invitation-monogram" src="/invitation-monogram.webp" alt="" width={350} height={520} />
+            <div className="invitation-names">
+              <span>{wedding.groom}</span>
+              <small>and</small>
+              <span>{wedding.bride}</span>
+            </div>
+            <p className="invitation-caption">Invite you to join in the<br />celebration of our marriage</p>
+            <Image className="invitation-rings" src="/invitation-rings.webp" alt="" width={320} height={176} />
+            <Image className="invitation-envelope" src="/invitation-envelope.webp" alt="" width={1000} height={661} sizes="(max-width: 760px) 80vw, 380px" />
+            <Image className="invitation-floral invitation-floral-top" src="/invitation-floral-spray.webp" alt="" width={597} height={828} sizes="(max-width: 760px) 45vw, 200px" />
+            <Image className="invitation-floral invitation-floral-bottom" src="/invitation-floral-spray.webp" alt="" width={597} height={828} sizes="(max-width: 760px) 45vw, 200px" />
           </figure>
-        </section>
-
-        <section className="event-info" aria-labelledby="event-title">
-          <h2 id="event-title">Wedding <em>details</em></h2>
-          <div className="event-info-grid">
-            <div>
-              <h3>Venue</h3>
-              <p><strong>{wedding.venue.name}</strong></p>
-              <p>{wedding.venue.address}</p>
-              <a className="detail-link" href={wedding.directionsUrl}>View on Google Maps</a>
-            </div>
-            <div>
-              <h3>Schedule</h3>
-              <dl className="event-schedule">
-                <dt>Guest arrival</dt>
-                <dd><time dateTime={wedding.arrival.dateTime}>{wedding.arrival.label}</time></dd>
-                <dt>Wedding ceremony</dt>
-                <dd><time dateTime={wedding.ceremony.dateTime}>{wedding.ceremony.label}</time></dd>
-                <dt>Reception doors open</dt>
-                <dd><time dateTime={wedding.reception.dateTime}>{wedding.reception.label}</time></dd>
-              </dl>
-              <p>The ceremony and reception are at the same venue.</p>
-            </div>
-            <div>
-              <h3>Guest attire</h3>
-              <p>Formal attire in sage green, olive green, brown, or champagne.</p>
-              <a className="detail-link" href={wedding.invitationUrl}>View the full invitation</a>
-            </div>
-            <div>
-              <h3>Guest notes</h3>
-              <p>The celebration is for adults named on the invitation. Please put away phones and cameras during the ceremony. Photos are welcome at the reception.</p>
-            </div>
-          </div>
         </section>
 
         <section className="rsvp" id="rsvp" aria-labelledby="rsvp-title">

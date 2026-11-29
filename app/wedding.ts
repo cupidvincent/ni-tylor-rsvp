@@ -23,21 +23,12 @@ function eventTime(localTime: string) {
   return { dateTime, label: timeFormat.format(new Date(dateTime)) };
 }
 
-const venueName = "Ultra Winds Mountain Resort";
-const venueAddress = "Convention Center Access Rd, Brgy. Pualas, Baungon, 8707 Bukidnon";
-const mapQuery = encodeURIComponent(`${venueName}, ${venueAddress}, Philippines`);
-
 export const wedding = {
   bride,
   groom,
   couple: `${groom} & ${bride}`,
   date: dateFormat.format(weddingDate),
-  arrival: eventTime("14:00"),
   ceremony: eventTime("15:00"),
-  reception: eventTime("17:00"),
-  venue: { name: venueName, address: venueAddress, locality: "Baungon, Bukidnon" },
-  directionsUrl: `https://www.google.com/maps/search/?api=1&query=${mapQuery}`,
-  invitationUrl: "https://tutorialscience.my.canva.site/tylor-nina-you-re-invited/the-details",
   weekday: new Intl.DateTimeFormat("en-US", {
     timeZone,
     weekday: "long",

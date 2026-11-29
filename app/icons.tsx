@@ -1,4 +1,4 @@
-type IconName = "heart" | "calendar" | "search" | "check" | "mail" | "pin";
+type IconName = "heart" | "calendar" | "search" | "check" | "mail";
 
 export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
   return (
@@ -9,7 +9,6 @@ export function Icon({ name, size = 20 }: { name: IconName; size?: number }) {
       {name === "search" && <><circle cx="10.8" cy="10.8" r="6.3" /><path d="m16 16 4.5 4.5" /></>}
       {name === "check" && <path d="m5 12 4 4L19 6" />}
       {name === "mail" && <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></>}
-      {name === "pin" && <><path d="M19 10c0 5-7 10-7 10s-7-5-7-10a7 7 0 1 1 14 0Z" /><circle cx="12" cy="10" r="2.25" /></>}
     </svg>
   );
 }

@@ -94,8 +94,7 @@ h1 em, h2 em { color: var(--sage); font-weight: 400; }
   color: var(--muted);
   font: 500 clamp(1.5rem, 2.5vw, 2rem)/1.2 var(--font-display), Georgia, serif;
 }
-.wedding-details { display: flex; flex-wrap: wrap; gap: 14px 24px; margin: 30px 0 24px; }
-.wedding-detail { display: flex; align-items: center; gap: 10px; text-align: left; }
+.wedding-date { display: flex; align-items: center; gap: 10px; margin: 30px 0 24px; text-align: left; }
 .detail-icon, .confirm-icon {
   display: grid;
   place-items: center;
@@ -130,73 +129,71 @@ h1 em, h2 em { color: var(--sage); font-weight: 400; }
 
 .hero-visual {
   position: relative;
-  margin-inline: 6px 11px;
-  padding: 9px;
-  border: 1px solid var(--line);
-  border-radius: 50% 50% 14px 14px / 38% 38% 14px 14px;
+  isolation: isolate;
+  container-type: inline-size;
+  aspect-ratio: 0.84;
+  width: 100%;
+  font-family: var(--font-display), Georgia, serif;
   animation: arrive .9s .12s ease-out both;
 }
-.photo {
-  position: relative;
-  aspect-ratio: 1 / 1.12;
-  overflow: hidden;
-  border-radius: inherit;
-  background: var(--sage-wash);
-}
-.photo img { object-fit: cover; }
-.photo-seal {
+.invitation-card {
   position: absolute;
-  right: -19px;
-  bottom: 25px;
+  inset: 4% 15% 17% 14%;
+  border: clamp(4px, 1.35cqi, 7px) solid #e4e8d7;
+  border-radius: 50% 50% 0 0 / 35% 35% 0 0;
+  background: #fffefa;
+  box-shadow: -5px -5px 12px #35413230;
+}
+.hero-visual img { position: absolute; height: auto; display: block; }
+.invitation-curve {
+  position: absolute;
+  top: 31%;
+  left: 50%;
+  color: var(--ink);
+  font-size: 2.45cqi;
+  font-weight: 600;
+}
+.invitation-curve span {
+  position: absolute;
+  transform: rotate(var(--letter-angle)) translateY(-32cqi);
+  width: 1em;
+  text-align: center;
+}
+.invitation-monogram { top: 10%; left: 43%; width: 14%; }
+.invitation-names {
+  position: absolute;
+  top: 27%;
+  left: 20%;
+  right: 20%;
   display: grid;
-  place-items: center;
-  width: 61px;
-  height: 61px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  background: var(--paper);
-  box-shadow: 0 4px 15px #28382a15;
-  color: var(--sage);
-  animation: sway 5s ease-in-out infinite;
+  justify-items: center;
+  gap: 1.1cqi;
+  color: #627043;
 }
-
-.event-info {
-  width: min(960px, 87%);
-  margin-inline: auto;
-  padding: 44px 0 58px;
-  border-top: 1px solid var(--line);
+.invitation-names span {
+  font: 400 14.5cqi/.95 var(--font-invitation), cursive;
 }
-.event-info h2 { text-align: center; }
-.event-info-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 24px;
+.invitation-names small {
+  font-size: 5cqi;
+  line-height: 1;
+  text-transform: uppercase;
 }
-.event-info-grid > div {
-  padding: 21px 24px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: var(--paper);
+.invitation-caption {
+  position: absolute;
+  inset: 58% 19% auto;
+  color: var(--ink);
+  font-size: 2.55cqi;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: .05em;
+  text-align: center;
+  text-transform: uppercase;
 }
-.event-info-grid h3 { margin-bottom: 10px; font-size: 1.75rem; }
-.event-info-grid p { color: var(--muted); }
-.event-info-grid strong { color: var(--ink); }
-.detail-link {
-  display: inline-block;
-  margin-top: 8px;
-  color: var(--sage);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.event-schedule {
-  display: grid;
-  grid-template-columns: 1fr max-content;
-  gap: 3px 12px;
-  margin: 0 0 8px;
-}
-.event-schedule dd { margin: 0; font-weight: 700; }
+.invitation-rings { top: 65%; left: 42%; width: 16%; }
+.invitation-envelope { bottom: 1%; left: 13%; width: 75%; }
+.invitation-floral { transform: scaleX(-1); }
+.invitation-floral-top { right: 0; top: 0; width: 40%; }
+.invitation-floral-bottom { left: 0; bottom: 7%; width: 37%; }
 
 .rsvp {
   padding: 51px 20px 66px;
@@ -273,14 +270,13 @@ footer { display: flex; align-items: center; justify-content: center; gap: 8px; 
 footer span { font-weight: 700; }
 
 @keyframes arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-@keyframes sway { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
 
 @media (max-width: 760px) {
   .site-header { min-height: 64px; }
   .hero { grid-template-columns: 1fr; gap: 34px; padding: 43px 0 49px; text-align: center; }
   .hero-visual { width: min(100% - 18px, 385px); margin-inline: auto; }
-  .eyebrow, .wedding-details { justify-content: center; }
-  .wedding-details { margin: 25px 0 19px; }
+  .eyebrow, .wedding-date { justify-content: center; }
+  .wedding-date { margin: 25px 0 19px; }
   h1 { font-size: clamp(3.1rem, 13.2vw, 6rem); }
   .rsvp { padding-block: 42px 49px; }
 }
@@ -289,10 +285,6 @@ footer span { font-weight: 700; }
   .eyebrow span { display: none; }
   .rsvp-card { padding: 20px; }
   .search-row { grid-template-columns: 1fr; }
-}
-@media (max-width: 560px) {
-  .event-info { padding-block: 36px 43px; }
-  .event-info-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
